@@ -1,0 +1,277 @@
+version: v0.4
+project:
+  name: Exact binary multishot capacity of the two-level network B₂ in scenario A.2
+  authors:
+  - A.V.Blinkova
+  responsible_maintainers:
+  - A.V.Blinkova
+  description: 'Алеметрия исследует сохранение различий, необходимых для обоснования
+    социологического вывода. Г. С. Батыгин (1986, с. 6–7) обособлял переходы от факта
+    к закономерности и от факта вместе с закономерностью к действию; Г. И. Саганенко
+    (1994, с. 5–22) — общие и предметно-специфические условия обоснованности. В концепции
+    Ю. Н. Толстовой (2018, с. 39–40; DOI: 10.31857/S013216250003164-3), развитие которой
+    анализирует Н. С. Бабич (2026, с. 189–190; DOI: 10.19181/4m.2026.35.2.6), измерение
+    связывается с моделью наблюдаемого явления. Исследование привело к теореме о сохранении
+    решений (DOI: 10.5281/zenodo.25166011), а затем к критерию возможности точной классификации
+    при искажениях по семейству достаточных наблюдений (сопутствующая работа «Математические
+    границы обоснованности исследовательских выводов при изменении исходных данных»).
+
+
+    Если разным исходным ситуациям соответствует общий возможный результат наблюдения,
+    гарантированно различить ситуации нельзя. Отсюда возник вопрос: сколько сообщений
+    остается гарантированно различимым при локальных искажениях в заданной сети? Сетевая
+    теорема доказана самостоятельно, не выводится из предыдущих теорем Алеметрии и не
+    является эмпирическим доказательством.
+
+
+    Giuseppe Cotardo, Gretchen L. Matthews, Alberto Ravagnani и Julia Shapiro («Multishot
+    Capacity of Networks with Restricted Adversaries», 2025, §5.2, таблица 2; DOI: 10.48550/arXiv.2506.03361)
+    поставили задачу многократной пропускной способности семейства B_s в сценарии A.2.
+    Решен частный двоичный случай B₂: два узла без памяти преобразуют соответственно
+    1 входной бит в 1 защищенный выходной и 3 входных бита в 2 защищенных выходных бита;
+    не более одного измененного бита на выходе источника в каждом раунде с изменяемым
+    положением ошибки, без обратной связи.
+
+
+    Для каждой фиксированной пары функций узлов граф различимости двудолен: две вершины
+    смежны тогда и только тогда, когда множества их возможных выходов не пересекаются.
+    Верхняя граница числа безошибочно различимых сообщений за n раундов охватывает все
+    заранее заданные расписания функций и произвольные совместные коды на всем блоке.
+    Точный максимум 2ⁿ (один бит на раунд при любом положительном n), достигается постоянной
+    парой функций.
+
+
+    Однораундовое двоичное значение 2 уже установлено Sascha Kurz (arXiv:2212.00060v3,
+    §4); Hojny, Kılıç, Kurz и Ravagnani (2026, §3.1, предложение 3.3) дают однораундовые
+    нижние оценки той же топологии при размерах алфавита 4 и 5. Вклад — двудольность
+    и универсальная многократная верхняя граница, не однораундовое значение или повторение
+    кода. Результат ограничен двоичной B₂ в A.2, не охватывает все B_s, сеть Butterfly,
+    сценарий A.1 или другие размеры алфавита.
+
+
+    A.V.Blinkova сформулировала проблему обоснованности социологического вывода при
+    неполных или искаженных наблюдениях и разработала методологические требования Алеметрии.
+    Исследование сохранения решений и классификации привело к вопросу о различимости
+    при передаче с локальными ошибками. Автор интерпретировала результат социологически;
+    исходная сетевая задача принадлежит Cotardo и соавторам.
+
+
+    ИИ (ChatGPT) заменил перебор доказательством двудольности графов различимости и
+    получил верхнюю границу для любого числа раундов на основе последовательностей цветов.
+    Эти шаги вошли в решение; ИИ использовался для формализации в Lean и проверки.
+
+
+    Alemetria investigates the preservation of distinctions needed to justify sociological
+    conclusions. G. S. Batygin (1986, pp. 6–7) distinguished transitions from facts
+    to regularities and from facts together with regularities to actions; G. I. Saganenko
+    (1994, pp. 5–22) distinguished general and domain-specific conditions of justification.
+    Yu. N. Tolstova (2018, pp. 39–40; DOI: 10.31857/S013216250003164-3), whose approach
+    is examined by N. S. Babich (2026, pp. 189–190; DOI: 10.19181/4m.2026.35.2.6), relates
+    measurement to a model of the observed phenomenon. The investigation led to Decision
+    Preservation (DOI: 10.5281/zenodo.25166011) and then to a criterion for determining
+    from sufficient observation families whether exact classification survives distortions
+    (companion formalization “Mathematical limits of justified research conclusions
+    under altered input data”).
+
+
+    When different initial situations share a possible observation, their distinction
+    cannot be guaranteed. This motivates the question: how many messages remain guaranteed
+    distinguishable under local distortions in a prescribed network? The network theorem
+    is proved independently, is not deduced from earlier Alemetria theorems, and does
+    not constitute empirical validation.
+
+
+    Giuseppe Cotardo, Gretchen L. Matthews, Alberto Ravagnani and Julia Shapiro (“Multishot
+    Capacity of Networks with Restricted Adversaries”, 2025, §5.2, Table 2; DOI: 10.48550/arXiv.2506.03361)
+    posed the multishot capacity question for family B_s under A.2. We solve its binary
+    B₂ subcase: two memoryless relays map one input bit to one protected output bit
+    and three input bits to two protected output bits, respectively; at most one source-output
+    bit altered per round with varying error location, and no feedback.
+
+
+    The distinguishability graph is bipartite for each fixed relay-function pair: two
+    vertices are adjacent exactly when their possible-output sets are disjoint. The
+    bound on zero-error messages over n rounds covers every prescribed encoder schedule
+    and arbitrary joint block codes. The exact maximum is 2ⁿ (one bit per round for
+    every positive n), attained by a stationary pair of functions.
+
+
+    The binary one-shot value 2 was already established by Sascha Kurz (arXiv:2212.00060v3,
+    §4); Hojny, Kılıç, Kurz and Ravagnani (2026, §3.1, Proposition 3.3) give one-shot
+    lower bounds for alphabet sizes 4 and 5 in the same topology. The contributions
+    are bipartiteness and the universal multishot upper bound, not the one-shot value
+    or code repetition. The result is restricted to binary B₂ under A.2, not the full
+    B_s family, Butterfly, scenario A.1 or other alphabet sizes.
+
+
+    A.V.Blinkova formulated the problem of justifying sociological conclusions under
+    incomplete or distorted observations and developed Alemetria’s methodological requirements.
+    Research on decision preservation and classification led to the question of distinguishability
+    under local transmission errors. The author interpreted the result sociologically;
+    the original network problem is due to Cotardo et al.
+
+
+    AI (ChatGPT) replaced enumeration with a proof of bipartiteness of distinguishability
+    graphs and derived an upper bound for any number of rounds from color sequences.
+    These steps were retained; AI assisted Lean formalization and verification.'
+  license: CC-BY-NC-4.0
+classification:
+  arxiv:
+  - cs.IT
+  msc2020:
+  - 94A24
+  - 94B65
+  - 05C15
+sources:
+- title: Exact binary multishot capacity of the two-level network B₂ in scenario A.2
+  type: original-proof
+  authors:
+  - A.V.Blinkova
+  relationship: other
+  note: Proposed first public presentation of the selected result; documented in the
+    author’s private research and proof records. No claim of historical priority is
+    made.
+- title: Соотнесение теоретического и эмпирического знания при использовании математических
+    методов в социологическом исследовании
+  type: paper
+  authors:
+  - Ю. Н. Толстова
+  doi: 10.31857/S013216250003164-3
+  relationship: background
+  url: https://www.socis.isras.ru/index.php?at=a&id=7458&page_id=453&pid=
+- title: Проблематика социологического измерения в теоретическом наследии Ю. Н. Толстовой
+  type: paper
+  authors:
+  - Н. С. Бабич
+  doi: 10.19181/4m.2026.35.2.6
+  relationship: background
+  url: https://soc4m.ru/index.php/soc4m/article/view/SCPQYW
+  note: ' Original PDF, printed pp. 189–190: https://soc4m.ru/index.php/soc4m/article/download/SCPQYW/9523/#page=9'
+- title: Multishot Capacity of Networks with Restricted Adversaries
+  type: paper
+  authors:
+  - Giuseppe Cotardo
+  - Gretchen L. Matthews
+  - Alberto Ravagnani
+  - Julia Shapiro
+  doi: 10.48550/arXiv.2506.03361
+  relationship: other
+  note: Published source of the open A.2 question for family B_s, §5.2/Table 2. This
+    candidate proposes a proved binary subcase, not an independent proof of a previously
+    proved multi-round theorem.
+  url: https://arxiv.org/html/2506.03361v1#S5.SS2
+- title: Capacity of Non-Separable Networks with Restricted Adversaries
+  type: paper
+  authors:
+  - Christopher Hojny
+  - Altan B. Kılıç
+  - Sascha Kurz
+  - Alberto Ravagnani
+  doi: 10.48550/arXiv.2603.08246
+  relationship: background
+  note: Hojny et al. (2026, §3.1 and Proposition 3.3) study the same network topology
+    and establish one-shot lower bounds for alphabet sizes 4 and 5 in the cited proposition.
+    The cited result should not be conflated with the binary all-round A.2 upper bound
+    or universal bipartiteness claimed in the present formalization. The latter are
+    the selected mathematical claims for registry review, not assertions of historical
+    priority. https://arxiv.org/html/2603.08246v1#S3.SS1
+- title: Multishot Capacity of Adversarial Networks
+  type: other
+  authors:
+  - Julia M. Shapiro
+  url: https://vtechworks.lib.vt.edu/bitstreams/fdc96e33-2147-42c8-96a6-e20f2e236aa8/download
+  relationship: background
+  note: Master of Science in Mathematics, 4 May 2024.
+- title: Capacity of an infinite family of networks related to the diamond network for
+    fixed alphabet sizes
+  type: paper
+  authors:
+  - Sascha Kurz
+  doi: 10.48550/arXiv.2212.00060
+  relationship: background
+  note: 'The binary one-shot value is already known; repetition gives the multishot
+    lower bound, not an arbitrary-schedule upper bound. Precise location: v3 §4, following
+    Table 1, https://arxiv.org/html/2212.00060v3#S4.'
+- title: Обоснование научного вывода в прикладной социологии
+  type: book
+  authors:
+  - Г. С. Батыгин
+  url: https://www.isras.ru/files/File/publ/Scan_2018/Batygin_Obosnovanie_naucnogo_vyvoda_1986.pdf#page=6
+  relationship: background
+  note: 'М.: Наука, 1986. Основания перехода от факта к теоретической закономерности,
+    от факта вместе с закономерностью к действию. С. 6–7: операционализация, обобщение
+    данных, интерпретация и моделирование приведены как элементы научного вывода.'
+- title: Структура эмпирического результата в социологии и проблема его надежности
+  type: paper
+  authors:
+  - Г. И. Саганенко
+  url: https://www.isras.ru/index.php?id=3850&jn=72&l=&page_id=2384
+  relationship: background
+  note: 'Социология: 4М. 1994. № 3–4. С. 5–22. Надежность на этапах получения единичных
+    данных, построения их совокупности и анализа. Оригинальный текст, с. 5: общие и
+    предметно-специфические составляющие обоснованности. https://www.soc4m.ru/index.php/soc4m/article/download/3850/3598/#page=1'
+- title: Точный порядок локального сравнения двоичных таблиц при ограниченном бюджете
+    ошибок
+  type: paper
+  authors:
+  - A.V.Blinkova
+  doi: 10.5281/zenodo.25166011
+  relationship: background
+  note: 'Earlier published preprint in the same research programme. English alternative
+    title: The Exact Order of Local Comparison of Binary Tables under a Bounded Error
+    Budget. Not a proof dependency of B₂.'
+- title: 'Alemetria: Decision Preservation'
+  type: other
+  authors:
+  - A.V.Blinkova
+  doi: 10.5281/zenodo.25617040
+  relationship: background
+  note: Software/code publication of the earlier result, distinct from the preprint
+    DOI 10.5281/zenodo.25166011. Palomar registration PALOMAR-2026-12-24-000320 v1.
+    Not a proof dependency of B₂.
+- title: Mathematical limits of justified research conclusions under altered input data
+  type: other
+  authors:
+  - A.V.Blinkova
+  relationship: background
+  note: Companion formalization from the same research programme, published as source
+    code at the pinned GitHub commit. The classification criterion motivates B₂ but
+    is not used as a lemma. Palomar registration and DOI are pending.
+  url: https://github.com/alislille/alemetria-conclusions-under-data-errors/tree/b03a4e1d84242b837e8967457ebc1d405cd70fbd
+automation:
+  methods:
+  - method: manual
+    notes: A.V.Blinkova formulated the problem of justifying sociological conclusions
+      under incomplete or distorted observations and developed Alemetria’s methodological
+      requirements. Research on decision preservation and classification led to the
+      question of distinguishability under local transmission errors. The author interpreted
+      the result sociologically; the original network problem is due to Cotardo et al.
+  - method: agent
+    tool_setup: Generative AI (ChatGPT) and Lean 4; mathematical proof development,
+      formalization, independent technical verification and literature comparison.
+    notes: AI (ChatGPT) replaced enumeration with a proof of bipartiteness of distinguishability
+      graphs and derived an upper bound for any number of rounds from color sequences.
+      These steps were retained; AI assisted Lean formalization and verification. Detailed
+      provenance is documented in the author’s private records.
+review:
+  status: agent-reviewed
+  reviewers:
+  - GPT-6.2 Astra Max
+  - GPT-6.2 Sol Ultra
+  - GPT-6.2 Astra Ultra
+  notes: An earlier independent technical replay passed on Lean 4.33.1. The source was
+    then migrated to pinned Lean 4.37.1 and Mathlib revision 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf,
+    changing only three dependency configuration files; all eleven Lean files are byte-identical.
+    The clean strict Lake build of Solution passed with zero warnings. Challenge was
+    built separately, with only three intentional statement-placeholder warnings. All
+    three selected Challenge/Solution type printouts matched byte for byte and matched
+    the earlier technical replay. All ten Solution modules replayed separately, and
+    fresh kernel replay passed (exit 0). All 75 theorem axiom reports used only Classical.choice,
+    Quot.sound or propext; 74 axiom sets match the earlier reports exactly, and one
+    unselected auxiliary theorem (B2.gapSign_recoverable) additionally depends on the
+    already permitted Classical.choice under the new dependency versions. The final
+    documentation-only integration preserves the exact migrated proof, pin and Comparator
+    configuration bytes. Comparator was not run because the local standard bubblewrap
+    isolation probe failed with NETLINK_ROUTE permission error; no bypass. Official
+    Palomar preflight and acceptance have not occurred. No human peer review or worldwide
+    priority is claimed.
