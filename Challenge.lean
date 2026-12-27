@@ -25,7 +25,19 @@ def d4 (u v : X) : ℕ := delta u.1 v.1 + d3 u.2 v.2
 def transmit (e : Enc) (v : X) : Y := (e.1 v.1, e.2 v.2)
 def Out (e : Enc) (u : X) : Set Y :=
   {t | ∃ v, d4 u v ≤ 1 ∧ transmit e v = t}
-def Adj (e : Enc) (u v : X) : Prop := Disjoint (Out e u) (Out e v)
+def Adj (e : Enc) (u v : X) : Prop := @Disjoint (Set Y)
+  (@CompleteSemilatticeInf.toPartialOrder (Set Y)
+    (@CompleteLattice.toCompleteSemilatticeInf (Set Y)
+      (@CompleteBooleanAlgebra.toCompleteLattice (Set Y)
+        (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra (Set Y)
+          (@Set.instCompleteAtomicBooleanAlgebra Y)))))
+  (@HeytingAlgebra.toOrderBot (Set Y)
+    (@Order.Frame.toHeytingAlgebra (Set Y)
+      (@CompleteDistribLattice.toFrame (Set Y)
+        (@CompleteBooleanAlgebra.toCompleteDistribLattice (Set Y)
+          (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra (Set Y)
+            (@Set.instCompleteAtomicBooleanAlgebra Y))))))
+  (Out e u) (Out e v)
 def Proper {K : Type} (e : Enc) (c : X → K) : Prop :=
   ∀ u v, Adj e u v → c u ≠ c v
 def Bipartite (e : Enc) : Prop := ∃ c : X → Bit, Proper e c
@@ -42,7 +54,19 @@ def Multi (S : Schedule n) (u : Block n) : Set (Output n) :=
   {t | ∃ v : Block n, (∀ j, d4 (u j) (v j) ≤ 1) ∧ (∀ j, transmit (S j) (v j) = t j)}
 
 def ZeroError (S : Schedule n) (C : Code n) : Prop :=
-  ∀ u ∈ C, ∀ v ∈ C, u ≠ v → Disjoint (Multi S u) (Multi S v)
+  ∀ u ∈ C, ∀ v ∈ C, u ≠ v → @Disjoint (Set (Output n))
+    (@CompleteSemilatticeInf.toPartialOrder (Set (Output n))
+      (@CompleteLattice.toCompleteSemilatticeInf (Set (Output n))
+        (@CompleteBooleanAlgebra.toCompleteLattice (Set (Output n))
+          (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra (Set (Output n))
+            (@Set.instCompleteAtomicBooleanAlgebra (Output n))))))
+    (@HeytingAlgebra.toOrderBot (Set (Output n))
+      (@Order.Frame.toHeytingAlgebra (Set (Output n))
+        (@CompleteDistribLattice.toFrame (Set (Output n))
+          (@CompleteBooleanAlgebra.toCompleteDistribLattice (Set (Output n))
+            (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra (Set (Output n))
+              (@Set.instCompleteAtomicBooleanAlgebra (Output n)))))))
+    (Multi S u) (Multi S v)
 
 def fixed (n : ℕ) (e : Enc) : Schedule n := fun _ => e
 def attainable (n : ℕ) : Set ℕ :=

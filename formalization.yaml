@@ -237,7 +237,7 @@ sources:
   note: Companion formalization from the same research programme, published as source
     code at the pinned GitHub commit. The classification criterion motivates B₂ but
     is not used as a lemma. Palomar registration and DOI are pending.
-  url: https://github.com/alislille/alemetria-conclusions-under-data-errors/tree/b03a4e1d84242b837e8967457ebc1d405cd70fbd
+  url: https://github.com/alislille/alemetria-conclusions-under-data-errors/tree/f5cdf9f4fa79ae0d473edda037de959c2f2a7541
 automation:
   methods:
   - method: manual

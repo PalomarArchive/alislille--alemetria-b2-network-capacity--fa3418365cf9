@@ -107,7 +107,7 @@ Ordinary reproducibility uses the pinned Lake environment; build Challenge and S
 Cotardo et al., §5.2/Table 2, exact arXiv v1: https://arxiv.org/html/2506.03361v1#S5.SS2
 
 ## Research provenance
-Earlier preprint: «Точный порядок локального сравнения двоичных таблиц при ограниченном бюджете ошибок» (The Exact Order of Local Comparison of Binary Tables under a Bounded Error Budget), https://doi.org/10.5281/zenodo.25166011 ; software/code publication: Alemetria: Decision Preservation, https://doi.org/10.5281/zenodo.25617040 ; Palomar PALOMAR-2026-12-24-000320 v1. Companion work: Mathematical limits of justified research conclusions under altered input data, source code at https://github.com/alislille/alemetria-conclusions-under-data-errors/tree/b03a4e1d84242b837e8967457ebc1d405cd70fbd . Palomar registration and DOI are pending. This is a research-development link, not a proof dependence on the companion theorem.
+Earlier preprint: «Точный порядок локального сравнения двоичных таблиц при ограниченном бюджете ошибок» (The Exact Order of Local Comparison of Binary Tables under a Bounded Error Budget), https://doi.org/10.5281/zenodo.25166011 ; software/code publication: Alemetria: Decision Preservation, https://doi.org/10.5281/zenodo.25617040 ; Palomar PALOMAR-2026-12-24-000320 v1. Companion work: Mathematical limits of justified research conclusions under altered input data, source code at https://github.com/alislille/alemetria-conclusions-under-data-errors/tree/f5cdf9f4fa79ae0d473edda037de959c2f2a7541 . Palomar registration and DOI are pending. This is a research-development link, not a proof dependence on the companion theorem.
 
 ## License and external dependencies
 
